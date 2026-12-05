@@ -1,0 +1,31 @@
+"""
+1. What is OOP?
+    - OOP stands for Object-Oriented Programming.
+    - It is a programming paradigm that organizes code into objects, which are instances of classes.
+    - Each object has its own state and behavior, and objects can interact with each other to perform tasks.
+
+
+2. Advantages of OOP
+    - Modularity: Code is organized into classes and objects, making it easier to manage and maintain.
+    - Reusability: Classes can be reused in different parts of the program or in different programs.
+    - Encapsulation: Data and methods are bundled together, protecting the internal state of objects from external interference.
+
+
+3.What are Classes and Objects?
+    - A class is a blueprint for creating objects. It defines the properties and methods that the objects will have.
+    - An object is an instance of a class. It has its own state and behavior, which are defined by the class.
+
+        Class   	Objects
+        ------      --------
+        Fruit  -->	Apple, Banana, Mango
+        Car    -->	Volvo, Audi, Toyota
+
+
+4. key Concepts of OOP
+    - Inheritance: A mechanism that allows a class to inherit properties and methods from another class
+    - Polymorphism: The ability of an object to take on many forms. This allows a single interface to be used to represent different types of objects.
+    - Abstraction: The process of hiding complex implementation details and showing only the essential features of an object.
+    - Encapsulation: The practice of keeping an object's state private and providing public methods to access and modify that state.
+"""
+
+
