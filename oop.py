@@ -111,13 +111,36 @@
     We can also set default values for parameters in the __init__() method:
 """
 
+# class Person:
+#     def __init__(self, name, age=32):
+#         self.name = name
+#         self.age = age
+#
+# p1 = Person("shadow")
+# p2 = Person('Shadow', 23)
+#
+# print(p1.name, p1.age)
+# print(p2.name, p2.age)
+
+
+
+
+
+
+"""
+10. Multiple Parameters
+    The __init__() method can have as many parameters as you need:
+"""
 class Person:
-    def __init__(self, name, age=32):
+    def __init__(self, name, roll, age, address):
         self.name = name
+        self.roll = roll
         self.age = age
+        self.address = address
+        self.email = ""
 
-p1 = Person("shadow")
-p2 = Person('Shadow', 23)
-
-print(p1.name, p1.age)
-print(p2.name, p2.age)
+p1 = Person('Shadow', 101, 23, 'berlin')
+print(p1.name)
+print(p1.roll)
+print(p1.age)
+print(p1.address)
