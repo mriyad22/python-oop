@@ -77,12 +77,29 @@ Why Use __init__() method?
 """
 
 
+# class Person:
+#     pass
+#
+# p1 = Person()
+# p1.name = "shadow"
+# p1.age = 32
+#
+# print(p1.name)
+# print(p1.age)
+
+
+
+
+
+
+"""
+With __init__(), you can set initial values when creating the object
+"""
+
 class Person:
-    pass
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
 
-p1 = Person()
-p1.name = "shadow"
-p1.age = 32
-
-print(p1.name)
-print(p1.age)
+p1 = Person("John", 25)
+print(f"Mein name ist {p1.name} und Ich bin {p1.age} jahre alt")
