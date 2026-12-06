@@ -29,3 +29,39 @@
 """
 
 
+# class MyClass:
+#     x = 5
+#
+# obj1 = MyClass()
+# obj2 = MyClass()
+# obj3 = MyClass()
+#
+# print(obj1.x)
+# print(obj2.x)
+# print(obj3.x)
+
+
+
+
+"""
+What is the __init__() Method?
+    - The __init__() method is a special method in Python classes. 
+    - It is called when an object is created from a class and allows the class to initialize the attributes of the object.
+    
+    
+All classes have a built-in method called __init__(), which is always executed when the class is being initiated.
+
+The __init__() method is used to assign values to object properties, or to perform operations that are necessary when the object is being created.
+"""
+
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+p1 = Person("Shadow", 23)
+
+print(p1.name)
+print(p1.age)
+
