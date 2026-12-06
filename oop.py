@@ -131,16 +131,42 @@
 10. Multiple Parameters
     The __init__() method can have as many parameters as you need:
 """
-class Person:
-    def __init__(self, name, roll, age, address):
-        self.name = name
-        self.roll = roll
-        self.age = age
-        self.address = address
-        self.email = ""
 
-p1 = Person('Shadow', 101, 23, 'berlin')
-print(p1.name)
-print(p1.roll)
-print(p1.age)
-print(p1.address)
+# class Person:
+#     def __init__(self, name, roll, age, address):
+#         self.name = name
+#         self.roll = roll
+#         self.age = age
+#         self.address = address
+#         self.email = ""
+#
+# p1 = Person('Shadow', 101, 23, 'berlin')
+# print(p1.name)
+# print(p1.roll)
+# print(p1.age)
+# print(p1.address)
+
+
+
+
+
+
+
+
+"""
+11. The self Parameter
+    The self parameter is a reference to the current instance of the class. It is used to access properties and methods that belong to the class.
+    
+    NOTE: The self parameter must be the first parameter of any method in the class.
+"""
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def greet(self):
+        print(f'Hello {self.name}!')
+
+p1 = Person('Shadow', 23)
+p1.greet()
