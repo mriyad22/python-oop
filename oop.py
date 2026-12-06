@@ -259,13 +259,35 @@ but it has to be the first parameter of any method in the class.
     You can modify properties on objects like this:
 """
 
+# class Car:
+#     def __init__(self, make, model, year):
+#         self.make = make
+#         self.model = model
+#         self.year = year
+#
+# p1 = Car("Toyota", "Camry", 2020)
+# print(p1.make)
+# p1.make = "Honda"
+# print(p1.make)
+
+
+
+
+"""
+16. Deleting Object Properties
+    You can delete properties on objects by using the del keyword:
+    del object_name.property_name
+"""
+
 class Car:
     def __init__(self, make, model, year):
         self.make = make
         self.model = model
         self.year = year
 
+
 p1 = Car("Toyota", "Camry", 2020)
 print(p1.make)
-p1.make = "Honda"
-print(p1.make)
+del p1.make
+print(p1.make)  # This will raise an AttributeError
+
