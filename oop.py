@@ -28,7 +28,6 @@
     - Encapsulation: The practice of keeping an object's state private and providing public methods to access and modify that state.
 """
 
-
 # class MyClass:
 #     x = 5
 #
@@ -44,7 +43,7 @@
 
 
 """
-What is the __init__() Method?
+5. What is the __init__() Method?
     - The __init__() method is a special method in Python classes. 
     - It is called when an object is created from a class and allows the class to initialize the attributes of the object.
     
@@ -55,7 +54,6 @@ What is the __init__() Method?
 
     Note: The __init__() method is called automatically every time the class is being used to create a new object.
 """
-
 
 # class Person:
 #     def __init__(self, name, age):
@@ -72,10 +70,9 @@ What is the __init__() Method?
 
 
 """
-Why Use __init__() method?
+6. Why Use __init__() method?
     Without the __init__() method, you would need to set properties manually for each object.
 """
-
 
 # class Person:
 #     pass
@@ -93,13 +90,34 @@ Why Use __init__() method?
 
 
 """
-With __init__(), you can set initial values when creating the object
+7. With __init__(), you can set initial values when creating the object
+"""
+
+# class Person:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+# p1 = Person("John", 25)
+# print(f"Mein name ist {p1.name} und Ich bin {p1.age} jahre alt")
+
+
+
+
+
+
+"""
+8. Default Values in __init__()
+    We can also set default values for parameters in the __init__() method:
 """
 
 class Person:
-    def __init__(self, name, age):
+    def __init__(self, name, age=32):
         self.name = name
         self.age = age
 
-p1 = Person("John", 25)
-print(f"Mein name ist {p1.name} und Ich bin {p1.age} jahre alt")
+p1 = Person("shadow")
+p2 = Person('Shadow', 23)
+
+print(p1.name, p1.age)
+print(p2.name, p2.age)
