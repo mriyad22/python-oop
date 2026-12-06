@@ -212,17 +212,40 @@ but it has to be the first parameter of any method in the class.
     You can also call other methods within the class using self:  Call one method from another method using self.
 """
 
-class Person:
-    def __init__(self, name, age):
-        self.name = name
-        self.age = age
+# class Person:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     def greet(self):
+#         return f'Hello {self.name}!'
+#
+#     def welcome(self):
+#         message = self.greet()
+#         print(message + "Welcome to this state")
+#
+# p1 = Person('Shadow', 23)
+# p1.welcome()
 
-    def greet(self):
-        return f'Hello {self.name}!'
 
-    def welcome(self):
-        message = self.greet()
-        print(message + "Welcome to this state")
 
-p1 = Person('Shadow', 23)
-p1.welcome()
+
+
+
+"""
+14. Class Properties
+    Properties are variables that belong to a class. They store data for each object created from the class.
+    
+    You can access object properties using dot notation:-
+"""
+
+class Car:
+    def __init__(self, make, model, year):
+        self.make = make  #--> It's a properties
+        self.model = model  #--> Another properties
+        self.year = year #--> Another properties too
+
+p1 = Car("Toyota", "Camry", 2020)
+print(p1.make)
+print(p1.model)
+print(p1.year)
