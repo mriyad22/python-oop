@@ -239,13 +239,33 @@ but it has to be the first parameter of any method in the class.
     You can access object properties using dot notation:-
 """
 
+# class Car:
+#     def __init__(self, make, model, year):
+#         self.make = make  #--> It's a properties
+#         self.model = model  #--> Another properties
+#         self.year = year #--> Another properties too
+#
+# p1 = Car("Toyota", "Camry", 2020)
+# print(p1.make)
+# print(p1.model)
+# print(p1.year)
+
+
+
+
+
+"""
+15. Modifying Object Properties
+    You can modify properties on objects like this:
+"""
+
 class Car:
     def __init__(self, make, model, year):
-        self.make = make  #--> It's a properties
-        self.model = model  #--> Another properties
-        self.year = year #--> Another properties too
+        self.make = make
+        self.model = model
+        self.year = year
 
 p1 = Car("Toyota", "Camry", 2020)
 print(p1.make)
-print(p1.model)
-print(p1.year)
+p1.make = "Honda"
+print(p1.make)
