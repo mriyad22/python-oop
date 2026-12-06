@@ -158,15 +158,44 @@
     The self parameter is a reference to the current instance of the class. It is used to access properties and methods that belong to the class.
     
     NOTE: The self parameter must be the first parameter of any method in the class.
+    
+12. Why Use self?
+    Without self, Python would not know which object's properties you want to access:
+    
+    The self parameter links the method to the specific object:
+"""
+
+# class Person:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     def greet(self):
+#         print(f'Hello {self.name}!')
+#
+# p1 = Person('Shadow', 23)
+# p1.greet()
+
+
+
+
+
+
+
+
+
+"""
+Self does not have to be named self, you can call it whatever you like, 
+but it has to be the first parameter of any method in the class.
 """
 
 class Person:
-    def __init__(self, name, age):
-        self.name = name
-        self.age = age
+    def __init__(myobj, name, age):
+        myobj.name = name
+        myobj.age = age
 
     def greet(self):
-        print(f'Hello {self.name}!')
+        print("Hello, my name is " + self.name)
 
-p1 = Person('Shadow', 23)
+p1 = Person("John", 25)
 p1.greet()
