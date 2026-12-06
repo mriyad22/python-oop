@@ -189,13 +189,40 @@ Self does not have to be named self, you can call it whatever you like,
 but it has to be the first parameter of any method in the class.
 """
 
+# class Person:
+#     def __init__(myobj, name, age):
+#         myobj.name = name
+#         myobj.age = age
+#
+#     def greet(self):
+#         print("Hello, my name is " + self.name)
+#
+# p1 = Person("John", 25)
+# p1.greet()
+
+
+
+
+
+
+
+
+"""
+13. Calling Methods with self-
+    You can also call other methods within the class using self:  Call one method from another method using self.
+"""
+
 class Person:
-    def __init__(myobj, name, age):
-        myobj.name = name
-        myobj.age = age
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
 
     def greet(self):
-        print("Hello, my name is " + self.name)
+        return f'Hello {self.name}!'
 
-p1 = Person("John", 25)
-p1.greet()
+    def welcome(self):
+        message = self.greet()
+        print(message + "Welcome to this state")
+
+p1 = Person('Shadow', 23)
+p1.welcome()
