@@ -326,15 +326,36 @@ but it has to be the first parameter of any method in the class.
     When you modify a class property, it affects all objects.
 """
 
-class Person:
-    species = 'human'
+# class Person:
+#     species = 'human'
+#
+#     def __init__(self, name):
+#         self.name = name
+#
+# p1 = Person('Shadow')
+# p2 = Person('Tom')
+#
+# Person.species = 'animal'
+# print(f'Name: {p1.name}, species: {p1.species}')
+# print(f'Name: {p2.name}, species: {p2.species}')
 
+
+
+
+
+
+
+"""
+19. Add New Properties
+    can be added new properties to existing objects.
+"""
+
+class Person:
     def __init__(self, name):
         self.name = name
 
 p1 = Person('Shadow')
-p2 = Person('Tom')
+p1.age = 23
+p1.address = 'London'
 
-Person.species = 'animal'
-print(f'Name: {p1.name}, species: {p1.species}')
-print(f'Name: {p2.name}, species: {p2.species}')
+print(f"Name: {p1.name}, Age: {p1.age}, Address: {p1.address}")
