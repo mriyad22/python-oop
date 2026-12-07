@@ -506,30 +506,54 @@ but it has to be the first parameter of any method in the class.
     A class can have multiple methods that work together to provide a complete set of functionality.
 """
 
-class MusicPlaylist:
-    def __init__(self, name):
+# class MusicPlaylist:
+#     def __init__(self, name):
+#         self.name = name
+#         self.songs = []
+#
+#     def add_song(self, song):
+#         self.songs.append(song)
+#         print(f"Added song: '{song}'")
+#
+#     def remove_song(self, song):
+#         if song in self.songs:
+#             self.songs.remove(song)
+#             print(f"Removed song: '{song}'")
+#         else:
+#             print(f"Removed song: not found")
+#
+#     def show_songs(self):
+#         print(f'Music "{self.name}":')
+#         for song in self.songs:
+#             print(f'    -{song}')
+#
+#
+# playlist = MusicPlaylist("Favorites")
+# playlist.add_song('Unstoppable')
+# playlist.add_song('Diamond')
+# playlist.remove_song('Unstoppable')
+# playlist.show_songs()
+
+
+
+
+
+"""
+25. Delete Methods
+    You can delete methods from a class using the del keyword:
+"""
+
+class Person:
+    def __init__(self, name, age):
         self.name = name
-        self.songs = []
+        self.age = age
 
-    def add_song(self, song):
-        self.songs.append(song)
-        print(f"Added song: '{song}'")
-
-    def remove_song(self, song):
-        if song in self.songs:
-            self.songs.remove(song)
-            print(f"Removed song: '{song}'")
-        else:
-            print(f"Removed song: not found")
-
-    def show_songs(self):
-        print(f'Music "{self.name}":')
-        for song in self.songs:
-            print(f'    -{song}')
+    def greet(self):
+        print(f'Hello {self.name}!')
 
 
-playlist = MusicPlaylist("Favorites")
-playlist.add_song('Unstoppable')
-playlist.add_song('Diamond')
-playlist.remove_song('Unstoppable')
-playlist.show_songs()
+p1 = Person('Tom', 23)
+
+del p1.greet
+
+p1.greet()  # This will cause an AttributeError
