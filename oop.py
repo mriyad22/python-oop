@@ -350,12 +350,36 @@ but it has to be the first parameter of any method in the class.
     can be added new properties to existing objects.
 """
 
+
+# class Person:
+#     def __init__(self, name):
+#         self.name = name
+#
+#
+# p1 = Person('Shadow')
+# p1.age = 23
+# p1.address = 'London'
+#
+# print(f"Name: {p1.name}, Age: {p1.age}, Address: {p1.address}")
+
+
+
+
+
+
+
+"""
+20. Class Methods
+    Methods are functions that belong to a class. They define the behavior of objects created from the class.
+"""
+
 class Person:
-    def __init__(self, name):
+    def __init__(self, name, age):
         self.name = name
+        self.age = age
 
-p1 = Person('Shadow')
-p1.age = 23
-p1.address = 'London'
+    def greet(self):    #--> class method
+        print(f'Hello, my name is {self.name} and I am {self.age} years old.')
 
-print(f"Name: {p1.name}, Age: {p1.age}, Address: {p1.address}")
+p1 = Person('Shadow', 23)
+p1.greet()
