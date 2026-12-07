@@ -450,15 +450,36 @@ but it has to be the first parameter of any method in the class.
     Methods can modify the properties of an object:
 """
 
+# class Person:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     def celebrate_birthday(self):
+#         self.age += 1
+#         return f'happy birthday! you are now {self.age} years old'
+#
+# p1 = Person('Shadow', 23)
+# print(p1.celebrate_birthday())
+# print(p1.celebrate_birthday())
+
+
+
+
+
+
+
+"""
+23. The __str__() Method
+    The __str__() method is a special method that controls what is returned when the object is printed.
+    
+    without and with __str__() method
+"""
+
 class Person:
     def __init__(self, name, age):
         self.name = name
         self.age = age
 
-    def celebrate_birthday(self):
-        self.age += 1
-        return f'happy birthday! you are now {self.age} years old'
-
-p1 = Person('Shadow', 23)
-print(p1.celebrate_birthday())
-print(p1.celebrate_birthday())
+p1 = Person('shadow', 23)
+print(p1)
