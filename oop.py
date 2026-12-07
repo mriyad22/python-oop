@@ -421,8 +421,6 @@ but it has to be the first parameter of any method in the class.
 
 
 
-
-
 """
 21. Methods Accessing Properties
     Methods can access and modify object properties using 'self'.
@@ -471,7 +469,8 @@ but it has to be the first parameter of any method in the class.
 
 """
 23. The __str__() Method
-    The __str__() method is a special method that controls what is returned when the object is printed.
+    The __str__() method is a special method in Python classes that is called when you use the str() function or print an object. 
+    It allows you to define a human-readable string representation of the object.
     
     without and with __str__() method
 """
@@ -487,13 +486,50 @@ but it has to be the first parameter of any method in the class.
 
 
 
-class Person:
-    def __init__(self, name, age):
+# class Person:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     def __str__(self):
+#         return f'{self.name}, ({self.age})'
+#
+# p1 = Person('Shadow', 23)
+# print(p1)
+
+
+
+
+
+"""
+24. Multiple Methods
+    A class can have multiple methods that work together to provide a complete set of functionality.
+"""
+
+class MusicPlaylist:
+    def __init__(self, name):
         self.name = name
-        self.age = age
+        self.songs = []
 
-    def __str__(self):
-        return f'{self.name}, ({self.age})'
+    def add_song(self, song):
+        self.songs.append(song)
+        print(f"Added song: '{song}'")
 
-p1 = Person('Shadow', 23)
-print(p1)
+    def remove_song(self, song):
+        if song in self.songs:
+            self.songs.remove(song)
+            print(f"Removed song: '{song}'")
+        else:
+            print(f"Removed song: not found")
+
+    def show_songs(self):
+        print(f'Music "{self.name}":')
+        for song in self.songs:
+            print(f'    -{song}')
+
+
+playlist = MusicPlaylist("Favorites")
+playlist.add_song('Unstoppable')
+playlist.add_song('Diamond')
+playlist.remove_song('Unstoppable')
+playlist.show_songs()
