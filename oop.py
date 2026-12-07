@@ -428,13 +428,37 @@ but it has to be the first parameter of any method in the class.
     Methods can access and modify object properties using 'self'.
 """
 
+# class Person:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     def get_info(self):
+#         return f'{self.name} is {self.age} years old'
+#
+# p1 = Person('Shadow', 23)
+# print(p1.get_info())
+
+
+
+
+
+
+
+"""
+22. Methods Modifying Properties
+    Methods can modify the properties of an object:
+"""
+
 class Person:
     def __init__(self, name, age):
         self.name = name
         self.age = age
 
-    def get_info(self):
-        return f'{self.name} is {self.age} years old'
+    def celebrate_birthday(self):
+        self.age += 1
+        return f'happy birthday! you are now {self.age} years old'
 
 p1 = Person('Shadow', 23)
-print(p1.get_info())
+print(p1.celebrate_birthday())
+print(p1.celebrate_birthday())
