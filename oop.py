@@ -303,15 +303,38 @@ but it has to be the first parameter of any method in the class.
     Properties defined outside methods belong to the class itself (class properties) and are shared by all objects.
 """
 
+# class Person:
+#     species = 'human'   #--> Class properties
+#
+#     def __init__(self, name):
+#         self.name = name    #--> Instance properties
+#
+# p1 = Person('Shadow')
+# p2 = Person('Tom')
+#
+# print(f"name: {p1.name}, species: {p1.species}")
+# print(f'name: {p2.name}, species: {p2.species}')
+
+
+
+
+
+
+
+"""
+18. Modifying Class Properties
+    When you modify a class property, it affects all objects.
+"""
+
 class Person:
-    species = 'human'   #--> Class properties
+    species = 'human'
 
     def __init__(self, name):
-        self.name = name    #--> Instance properties
+        self.name = name
 
 p1 = Person('Shadow')
 p2 = Person('Tom')
 
-print(f"name: {p1.name}, species: {p1.species}")
-print(f'name: {p2.name}, species: {p2.species}')
-
+Person.species = 'animal'
+print(f'Name: {p1.name}, species: {p1.species}')
+print(f'Name: {p2.name}, species: {p2.species}')
