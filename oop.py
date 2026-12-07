@@ -476,10 +476,24 @@ but it has to be the first parameter of any method in the class.
     without and with __str__() method
 """
 
+# class Person:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+# p1 = Person('shadow', 23)
+# print(p1)
+
+
+
+
 class Person:
     def __init__(self, name, age):
         self.name = name
         self.age = age
 
-p1 = Person('shadow', 23)
+    def __str__(self):
+        return f'{self.name}, ({self.age})'
+
+p1 = Person('Shadow', 23)
 print(p1)
