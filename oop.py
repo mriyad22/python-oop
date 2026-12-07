@@ -49,7 +49,6 @@
     
     
     All classes have a built-in method called __init__(), which is always executed when the class is being initiated.
-
     The __init__() method is used to assign values to object properties, or to perform operations that are necessary when the object is being created.
 
     Note: The __init__() method is called automatically every time the class is being used to create a new object.
@@ -279,15 +278,40 @@ but it has to be the first parameter of any method in the class.
     del object_name.property_name
 """
 
-class Car:
-    def __init__(self, make, model, year):
-        self.make = make
-        self.model = model
-        self.year = year
+# class Car:
+#     def __init__(self, make, model, year):
+#         self.make = make
+#         self.model = model
+#         self.year = year
+#
+#
+# p1 = Car("Toyota", "Camry", 2020)
+# print(p1.make)
+# del p1.make
+# print(p1.make)  # This will raise an AttributeError
 
 
-p1 = Car("Toyota", "Camry", 2020)
-print(p1.make)
-del p1.make
-print(p1.make)  # This will raise an AttributeError
+
+
+
+
+
+
+"""
+17. Class Properties vs Object Properties
+    Properties defined inside __init__() belong to each object (instance properties).
+    Properties defined outside methods belong to the class itself (class properties) and are shared by all objects.
+"""
+
+class Person:
+    species = 'human'   #--> Class properties
+
+    def __init__(self, name):
+        self.name = name    #--> Instance properties
+
+p1 = Person('Shadow')
+p2 = Person('Tom')
+
+print(f"name: {p1.name}, species: {p1.species}")
+print(f'name: {p2.name}, species: {p2.species}')
 
