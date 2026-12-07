@@ -30,3 +30,15 @@
     __del__(self): Called when an object is about to be destroyed (used for cleanup).
 """
 
+
+# 2.1 __init__() and __str__() are both magic methods:
+class Cat:
+    def __init__(self, n, c):
+        self.name = n
+        self.color = c
+
+    def __str__(self):
+        return f'Cat name is {self.name} and his color is {self.color}'
+
+c1 = Cat('Tom', 'blue')
+print(c1)
