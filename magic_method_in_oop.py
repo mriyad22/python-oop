@@ -32,13 +32,53 @@
 
 
 # 2.1 __init__() and __str__() are both magic methods:
+# class Cat:
+#     def __init__(self, name, color):
+#         self.name = name
+#         self.color = color
+#
+#     def __str__(self):
+#         return f'Cat name is {self.name} and his color is {self.color}'
+#
+# c1 = Cat('Tom', 'blue')
+# print(c1)
+
+
+
+
+"""
+2.2  __repr__(self): Called by the repr() function to get an official string representation of the object, often used for debugging.
+    
+    While __str__() controls the readable, user-facing text shown when you print an object,
+     __repr__() controls a more technical representation, meant for developers.
+"""
+
 class Cat:
     def __init__(self, n, c):
         self.name = n
         self.color = c
 
-    def __str__(self):
-        return f'Cat name is {self.name} and his color is {self.color}'
+    def __repr__(self):
+        return f"Cat({self.name}, {self.color})"
 
-c1 = Cat('Tom', 'blue')
+c1 = Cat('Tom', 'green')
 print(c1)
+
+
+
+#--> __str__() vs __repr__()
+class Person:
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+  def __str__(self):
+    return f"{self.name} ({self.age})"
+
+  def __repr__(self):
+    return f"Person(name={self.name!r}, age={self.age})"
+
+p1 = Person("Emil", 36)
+
+print(p1)
+print(repr(p1))
