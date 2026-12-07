@@ -1,0 +1,32 @@
+"""
+1. What are Magic Methods?
+    Magic methods in Python are special methods that have double underscores at the beginning and end of their names.
+    They are also known as dunder ("double underscore") methods. These methods are called automatically by Python in response to
+    certain operations, such as creating an object, comparing objects, or printing an object.
+
+
+2. Common Magic Methods
+    __init__(self, ...): Called when an object is created. Used for initializing the object's attributes.
+    __str__(self): Called by the str() function and the print statement to get a string representation of the object.
+    __repr__(self): Called by the repr() function to get an official string representation of the object, often used for debugging.
+    __eq__(self, other): Called when the == operator is used to compare two objects for equality.
+    __add__(self, other): Called when the + operator is used to add two objects.
+
+    __sub__(self, other): Called when the - operator is used to subtract two objects.
+    __mul__(self, other): Called when the * operator is used to multiply two objects.
+    __len__(self): Called by the len() function to get the length of the object.
+    __lt__(self, other): Called when the < operator is used to compare two objects for less than.
+    __gt__(self, other): Called when the > operator is used to compare two objects for greater than.
+    __contains__(self, item): Called to check if an item is in the object (used with the in operator).
+    __call__(self, ...): Called when the object is called as a function.
+
+    __getitem__(self, key): Called to retrieve an item from the object using the indexing operator [].
+    __setitem__(self, key, value): Called to set an item in the object using the indexing operator [].
+    __delitem__(self, key): Called to delete an item from the object using the indexing operator [].
+    __enter__(self): Called when entering a context (used with the with statement).
+    __exit__(self, exc_type, exc_value, traceback): Called when exiting a context (used with the with statement).
+    __iter__(self): Called when an iterator is requested for the object (used in for loops).
+    __next__(self): Called to get the next item from an iterator (used in for loops).
+    __del__(self): Called when an object is about to be destroyed (used for cleanup).
+"""
+
