@@ -373,13 +373,45 @@ but it has to be the first parameter of any method in the class.
     Methods are functions that belong to a class. They define the behavior of objects created from the class.
 """
 
-class Person:
-    def __init__(self, name, age):
-        self.name = name
-        self.age = age
+# class Person:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     def greet(self):    #--> class method
+#         print(f'Hello, my name is {self.name} and I am {self.age} years old.')
+#
+# p1 = Person('Shadow', 23)
+# p1.greet()
 
-    def greet(self):    #--> class method
-        print(f'Hello, my name is {self.name} and I am {self.age} years old.')
 
-p1 = Person('Shadow', 23)
-p1.greet()
+
+
+
+"""
+20. Methods with Parameters
+    Methods can accept parameters just like regular functions.
+"""
+
+
+class Calculator:
+    def add(self, a, b):
+        return a + b
+
+    def subtract(self, a, b):
+        return a - b
+
+    def multiply(self, a, b):
+        return a * b
+
+    def divide(self, a, b):
+        if b != 0:
+            return a / b
+        else:
+            return "Cannot divide by zero"
+
+c1 = Calculator()
+print(c1.add(1, 2))
+print(c1.subtract(5, 3))
+print(c1.multiply(4, 6))
+print(c1.divide(10, 2))
