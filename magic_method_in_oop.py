@@ -210,21 +210,41 @@
     By implementing '__lt__()', you enable comparisons, which also allows you to sort objects within a list using 'sort()' or 'sorted()'.
 """
 
-class Student:
-    def __init__(self, n, m):
-        self.name = n
-        self.marks = m
+# class Student:
+#     def __init__(self, n, m):
+#         self.name = n
+#         self.marks = m
+#
+#     def __lt__(self, other):
+#         if not isinstance(other, Student):
+#             return NotImplemented
+#         return self.marks < other.marks
+#
+#     def __repr__(self):
+#         return f"Student({self.name!r}, {self.marks})"
+#
+# s1 = Student('curl', 95)
+# s2 = Student('shadow', 97)
+#
+# print(s1 < s2)
+# print(sorted([s2, s1]))
 
-    def __lt__(self, other):
-        if not isinstance(other, Student):
-            return NotImplemented
-        return self.marks < other.marks
 
-    def __repr__(self):
-        return f"Student({self.name!r}, {self.marks})"
 
-s1 = Student('curl', 95)
-s2 = Student('shadow', 97)
 
-print(s1 < s2)
-print(sorted([s2, s1]))
+
+"""
+2.7 __contains__(self, item): Called to check if an item is in the object (used with the in operator).
+    '__contains__()' defines the behavior of the 'in' (and 'not in') operators. When you write 'x in obj', Python internally calls 'obj.__contains__(x)'.
+"""
+
+class Playlist:
+    def __init__(self, songs):
+        self.songs = songs
+
+    def __contains__(self, item):
+        return item in self.songs
+
+p1 = Playlist(['song-a', 'song-b', 'song-c'])
+print('song-a' in p1)
+print('song-k' not in p1)
