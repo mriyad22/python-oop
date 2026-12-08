@@ -29,7 +29,7 @@
     __next__(self): Called to get the next item from an iterator (used in for loops).
     __del__(self): Called when an object is about to be destroyed (used for cleanup).
 """
-
+from traceback import print_tb
 
 # 2.1 __init__() and __str__() are both magic methods:
 # class Cat:
@@ -238,13 +238,56 @@
     '__contains__()' defines the behavior of the 'in' (and 'not in') operators. When you write 'x in obj', Python internally calls 'obj.__contains__(x)'.
 """
 
-class Playlist:
-    def __init__(self, songs):
-        self.songs = songs
+# class Playlist:
+#     def __init__(self, songs):
+#         self.songs = songs
+#
+#     def __contains__(self, item):
+#         return item in self.songs
+#
+# p1 = Playlist(['song-a', 'song-b', 'song-c'])
+# print('song-a' in p1)
+# print('song-k' not in p1)
 
-    def __contains__(self, item):
-        return item in self.songs
 
-p1 = Playlist(['song-a', 'song-b', 'song-c'])
-print('song-a' in p1)
-print('song-k' not in p1)
+
+
+"""
+2.8 __call__(self, ...): Called when the object is called as a function.
+    
+"""
+
+class ClickCounter:
+    def __init__(self):
+        self.clicks = 0
+
+    def __call__(self):
+        self.clicks += 1
+        return self.clicks
+
+button_clicks = ClickCounter()
+
+print(button_clicks())
+print(button_clicks())
+print(button_clicks())
+
+"""
+NOTE: button_clicks is an object, not a function - but __call__() lets you use it with the same () syntax as a function.
+
+      Unlike a regular function, it remembers its own state between calls, so the count keeps going up each time it is called.
+"""
+
+
+#---> Anther Instance
+class Multiplier:
+    def __init__(self, factor):
+        self.factor = factor
+
+    def __call__(self, value):
+        return self.factor * value
+
+double = Multiplier(2)
+triple = Multiplier(3)
+
+print(double(5))
+print(triple(5))
