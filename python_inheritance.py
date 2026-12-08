@@ -16,7 +16,8 @@ class Person:
 
 
 class Student(Person):
-    pass
+    def __init__(self, fname, lname):
+        Person.__init__(self, fname, lname)
 
 s = Student('Shadow', 'show')
 s.print_name()
