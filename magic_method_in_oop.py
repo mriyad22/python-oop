@@ -148,29 +148,53 @@
     NOTE: Without __add__(), writing p1 + p2 would raise a TypeError, since Python would not know how to add two Person objects.
 """
 
-class Person:
-    def __init__(self, n, a):
-        self.name = n
-        self.age = a
-
-    def __add__(self, other):
-        return self.age + other.age
-
-p1 = Person('Tomas', 4)
-p2 = Person('July', 5)
-
-print(p1 + p2)
+# class Person:
+#     def __init__(self, n, a):
+#         self.name = n
+#         self.age = a
+#
+#     def __add__(self, other):
+#         return self.age + other.age
+#
+# p1 = Person('Tomas', 4)
+# p2 = Person('July', 5)
+#
+# print(p1 + p2)
 
 
 #---> Anther instance
-class Box:
-    def __init__(self, w):
-        self.weight = w
+# class Box:
+#     def __init__(self, w):
+#         self.weight = w
+#
+#     def __add__(self, other):
+#         return self.weight + other.weight
+#
+# b1 = Box(5)
+# b2 = Box(6)
+#
+# print(f"Added Boxes: {b1 + b2}")
 
-    def __add__(self, other):
-        return self.weight + other.weight
 
-b1 = Box(5)
-b2 = Box(6)
 
-print(f"Added Boxes: {b1 + b2}")
+
+
+
+"""
+2.5 __len__(self): Called by the len() function to get the length of the object.
+    The '__len__()' method determines the length of an object or the number of elements it contains.
+    
+    The 'len()' function works out of the box for types like 'list', 'str', or 'dict'. 
+    However, if you try to use 'len(obj)' directly on an object of a custom class, it results in a 'TypeError'. 
+    By defining '__len__()', you allow Python to understand exactly what is meant by the "size" of your object.
+"""
+
+class Playlist:
+    def __init__(self, songs):
+        self.songs = songs
+
+    def __len__(self):
+        return len(self.songs)
+
+p1 = Playlist(['song-a', 'song-b', 'song-c'])
+print(len(p1))
