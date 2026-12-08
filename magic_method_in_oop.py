@@ -105,33 +105,72 @@
 
 #--> Without __eq__(), two objects with identical values are still not considered equal.
 
-class Student:
-    def __init__(self, n, r):
-        self.name = n
-        self.roll = r
-
-s1 = Student('Tom', 102)
-s2 = Student('Tom', 102)
-print(s1 == s2)
+# class Student:
+#     def __init__(self, n, r):
+#         self.name = n
+#         self.roll = r
+#
+# s1 = Student('Tom', 102)
+# s2 = Student('Tom', 102)
+# print(s1 == s2)
 
 
 #--> Add a __eq__() method that defines that two objects are equal if the values are equal.
 
-class Student:
-    def __init__(self, n, r):
+# class Student:
+#     def __init__(self, n, r):
+#         self.name = n
+#         self.roll = r
+#
+#     # Here, 'self' is the object on the left, and 'other' is the object on the right.
+#     def __eq__(self, other):
+#         if isinstance(other, Student):
+#             return self.name == other.name and self.roll == other.roll
+#         return False
+#
+# s1 = Student('Tom', 102)
+# s2 = Student('Tom', 102)
+# s3 = Student('cat', 100)
+#
+# print(s1 == s2) # Output: True (because both the name and the roll are the same)
+# print(s2 == s3) # Output: False
+# print(s1 is s2) # Output: False (because they are two distinct objects in memory)
+
+
+
+
+
+"""
+2.4 __add__(self, other): Called when the + operator is used to add two objects.
+    Magic methods can control what happens when you use an operator, like +, on your own objects. This is called operator overloading.
+    
+    
+    NOTE: Without __add__(), writing p1 + p2 would raise a TypeError, since Python would not know how to add two Person objects.
+"""
+
+class Person:
+    def __init__(self, n, a):
         self.name = n
-        self.roll = r
+        self.age = a
 
-    # Here, 'self' is the object on the left, and 'other' is the object on the right.
-    def __eq__(self, other):
-        if isinstance(other, Student):
-            return self.name == other.name and self.roll == other.roll
-        return False
+    def __add__(self, other):
+        return self.age + other.age
 
-s1 = Student('Tom', 102)
-s2 = Student('Tom', 102)
-s3 = Student('cat', 100)
+p1 = Person('Tomas', 4)
+p2 = Person('July', 5)
 
-print(s1 == s2) # Output: True (because both the name and the roll are the same)
-print(s2 == s3) # Output: False
-print(s1 is s2) # Output: False (because they are two distinct objects in memory)
+print(p1 + p2)
+
+
+#---> Anther instance
+class Box:
+    def __init__(self, w):
+        self.weight = w
+
+    def __add__(self, other):
+        return self.weight + other.weight
+
+b1 = Box(5)
+b2 = Box(6)
+
+print(f"Added Boxes: {b1 + b2}")
