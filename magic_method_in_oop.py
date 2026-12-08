@@ -189,12 +189,42 @@
     By defining '__len__()', you allow Python to understand exactly what is meant by the "size" of your object.
 """
 
-class Playlist:
-    def __init__(self, songs):
-        self.songs = songs
+# class Playlist:
+#     def __init__(self, songs):
+#         self.songs = songs
+#
+#     def __len__(self):
+#         return len(self.songs)
+#
+# p1 = Playlist(['song-a', 'song-b', 'song-c'])
+# print(len(p1))
 
-    def __len__(self):
-        return len(self.songs)
 
-p1 = Playlist(['song-a', 'song-b', 'song-c'])
-print(len(p1))
+
+
+
+
+"""
+2.6 __lt__(self, other): Called when the < operator is used to compare two objects for less than.
+    When you use the '<' operator between two objects of a custom class, Python doesn't know which attribute to use for comparison—this results in a 'TypeError'. 
+    By implementing '__lt__()', you enable comparisons, which also allows you to sort objects within a list using 'sort()' or 'sorted()'.
+"""
+
+class Student:
+    def __init__(self, n, m):
+        self.name = n
+        self.marks = m
+
+    def __lt__(self, other):
+        if not isinstance(other, Student):
+            return NotImplemented
+        return self.marks < other.marks
+
+    def __repr__(self):
+        return f"Student({self.name!r}, {self.marks})"
+
+s1 = Student('curl', 95)
+s2 = Student('shadow', 97)
+
+print(s1 < s2)
+print(sorted([s2, s1]))
