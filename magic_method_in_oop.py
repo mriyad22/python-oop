@@ -254,7 +254,8 @@ from traceback import print_tb
 
 """
 2.8 __call__(self, ...): Called when the object is called as a function.
-    
+    Standard functions execute from scratch every time they are called; however, there are times when you need something that can be invoked like a function while also maintaining internal state (such as data or configuration). 
+    In such cases, implementing the '__call__()' method within a class provides a clean solution.
 """
 
 class ClickCounter:
@@ -291,3 +292,8 @@ triple = Multiplier(3)
 
 print(double(5))
 print(triple(5))
+
+"""
+__init__() vs __call__(): Executing Multiplier(2) triggers __init__() and creates an object. 
+Subsequently, executing double(5) triggers __call__().
+"""
