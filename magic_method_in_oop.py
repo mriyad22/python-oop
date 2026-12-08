@@ -53,32 +53,85 @@
      __repr__() controls a more technical representation, meant for developers.
 """
 
-class Cat:
-    def __init__(self, n, c):
-        self.name = n
-        self.color = c
-
-    def __repr__(self):
-        return f"Cat({self.name}, {self.color})"
-
-c1 = Cat('Tom', 'green')
-print(c1)
+# class Cat:
+#     def __init__(self, n, c):
+#         self.name = n
+#         self.color = c
+#
+#     def __repr__(self):
+#         return f"Cat({self.name}, {self.color})"
+#
+# c1 = Cat('Tom', 'green')
+# print(c1)
 
 
 
 #--> __str__() vs __repr__()
-class Person:
-  def __init__(self, name, age):
-    self.name = name
-    self.age = age
+# class Person:
+#   def __init__(self, name, age):
+#     self.name = name
+#     self.age = age
+#
+#   def __str__(self):
+#     return f"{self.name} ({self.age})"
+#
+#   def __repr__(self):
+#     return f"Person(name={self.name!r}, age={self.age})"
+#
+# p1 = Person("Emil", 36)
+#
+# print(p1)
+# print(repr(p1))
 
-  def __str__(self):
-    return f"{self.name} ({self.age})"
 
-  def __repr__(self):
-    return f"Person(name={self.name!r}, age={self.age})"
 
-p1 = Person("Emil", 36)
 
-print(p1)
-print(repr(p1))
+
+
+
+"""
+2.3 __eq__(self, other): Called when the == operator is used to compare two objects for equality.
+    By default, if you use the '==' operator between two objects of a custom class, Python does not compare their internal data or values;
+    instead, it checks whether they occupy the same location in memory (i.e., their identity)—much like the 'is' operator. 
+    Consequently, even if the internal values are identical, the result will be 'False'.
+
+    To resolve this, you must define an '__eq__()' method within the class.
+    This allows Python to determine which specific attributes should be used to decide whether two objects are considered equal.
+
+
+    '==' checks whether the values of objects are equal (__eq__), 
+    whereas 'is' checks whether two variables refer to the same object in memory.
+"""
+
+#--> Without __eq__(), two objects with identical values are still not considered equal.
+
+class Student:
+    def __init__(self, n, r):
+        self.name = n
+        self.roll = r
+
+s1 = Student('Tom', 102)
+s2 = Student('Tom', 102)
+print(s1 == s2)
+
+
+#--> Add a __eq__() method that defines that two objects are equal if the values are equal.
+
+class Student:
+    def __init__(self, n, r):
+        self.name = n
+        self.roll = r
+
+    # Here, 'self' is the object on the left, and 'other' is the object on the right.
+    def __eq__(self, other):
+        if isinstance(other, Student):
+            return self.name == other.name and self.roll == other.roll
+        return False
+
+s1 = Student('Tom', 102)
+s2 = Student('Tom', 102)
+s3 = Student('cat', 100)
+
+print(s1 == s2) # Output: True (because both the name and the roll are the same)
+print(s2 == s3) # Output: False
+print(s1 is s2) # Output: False (because they are two distinct objects in memory)
