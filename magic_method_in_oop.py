@@ -28,6 +28,7 @@
     __iter__(self): Called when an iterator is requested for the object (used in for loops).
     __next__(self): Called to get the next item from an iterator (used in for loops).
     __del__(self): Called when an object is about to be destroyed (used for cleanup).
+    __hash__(self): Called by the hash() function to get a hash value for the object (used in sets and dictionaries).
 """
 from traceback import print_tb
 
@@ -258,19 +259,19 @@ from traceback import print_tb
     In such cases, implementing the '__call__()' method within a class provides a clean solution.
 """
 
-class ClickCounter:
-    def __init__(self):
-        self.clicks = 0
-
-    def __call__(self):
-        self.clicks += 1
-        return self.clicks
-
-button_clicks = ClickCounter()
-
-print(button_clicks())
-print(button_clicks())
-print(button_clicks())
+# class ClickCounter:
+#     def __init__(self):
+#         self.clicks = 0
+#
+#     def __call__(self):
+#         self.clicks += 1
+#         return self.clicks
+#
+# button_clicks = ClickCounter()
+#
+# print(button_clicks())
+# print(button_clicks())
+# print(button_clicks())
 
 """
 NOTE: button_clicks is an object, not a function - but __call__() lets you use it with the same () syntax as a function.
@@ -280,20 +281,54 @@ NOTE: button_clicks is an object, not a function - but __call__() lets you use i
 
 
 #---> Anther Instance
-class Multiplier:
-    def __init__(self, factor):
-        self.factor = factor
-
-    def __call__(self, value):
-        return self.factor * value
-
-double = Multiplier(2)
-triple = Multiplier(3)
-
-print(double(5))
-print(triple(5))
+# class Multiplier:
+#     def __init__(self, factor):
+#         self.factor = factor
+#
+#     def __call__(self, value):
+#         return self.factor * value
+#
+# double = Multiplier(2)
+# triple = Multiplier(3)
+#
+# print(double(5))
+# print(triple(5))
 
 """
 __init__() vs __call__(): Executing Multiplier(2) triggers __init__() and creates an object. 
 Subsequently, executing double(5) triggers __call__().
 """
+
+
+
+
+# attempt = প্রচেষ্টা/ assume = ধরে নেওয়া/ Invoke = আহ্বান করা
+
+"""
+2.9 __hash__(self): Called by the hash() function to get a hash value for the object (used in sets and dictionaries).
+    The '__hash__()' method generates an integer hash value for an object. 
+    This method is invoked behind the scenes when 'hash(obj)' is called, when an object is added to a 'set', or when it is used as a key in a 'dict'.
+    
+    Sets and dictionaries use hash tables for fast lookups. When you define the '__eq__()' method
+    —which you encountered earlier—Python assumes that the object's value might change; for safety, it therefore sets '__hash__ = None'. 
+    Consequently, if you attempt to use such an object as an element in a set or as a key in a dictionary, a 'TypeError: unhashable type' is raised.
+"""
+
+class Student:
+    def __init__(self, name, roll):
+        self.name = name
+        self.roll = roll
+
+    def __eq__(self, other):
+        if not isinstance(other, Student):
+            return NotImplemented
+        return (self.name, self.roll) == (other.name, other.roll)
+
+    def __hash__(self):
+        return hash((self.name, self.roll))
+
+s1 = Student("rahim", 101)
+s2 = Student("rahim", 101)
+
+students = {s1, s2}
+print(len(students))
