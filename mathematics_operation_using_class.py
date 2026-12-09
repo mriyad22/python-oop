@@ -31,22 +31,46 @@
 """
 2. Finding the roots of a quadratic equation using classes
 """
+# import math
+#
+#
+# class QuadraticEquation:
+#     def __init__(self, a, b, c):
+#         d = b*b - 4*a*c
+#         if d < 0:
+#             print('Roots are imaginary')
+#         else:
+#             x1 = (-b + math.sqrt(d)) / (2*a)
+#             x2 = (-b - math.sqrt(d)) / (2*a)
+#             print('X1 = %.2f'%x1, 'X2 = %.2f'%x2)
+#             print('Roots are real')
+#
+# a = int(input('Enter a number A: '))
+# b = int(input('Enter a number B: '))
+# c = int(input('Enter a number C: '))
+#
+# q1 = QuadraticEquation(a, b, c)
+
+
+
+
+
+"""
+3. Calculating the area of a triangle using classes
+"""
 import math
 
-
-class QuadraticEquation:
+class Triangle:
     def __init__(self, a, b, c):
-        d = b*b - 4*a*c
-        if d < 0:
-            print('Roots are imaginary')
+        if (a + b) > c and (b + c) > a and (c + a) > b:
+            s = (a + b + c) / 2
+            area = math.sqrt(s * (s-a) * (s-b) * (s-c))
+            print(f'The area of the triangle is: {area:.2f}')
         else:
-            x1 = (-b + math.sqrt(d)) / (2*a)
-            x2 = (-b - math.sqrt(d)) / (2*a)
-            print('X1 = %.2f'%x1, 'X2 = %.2f'%x2)
-            print('Roots are real')
+            print('Triangle cannot be made')
 
-a = int(input('Enter a number A: '))
-b = int(input('Enter a number B: '))
-c = int(input('Enter a number C: '))
+a = float(input('Enter the first arm: '))
+b = float(input('Enter the second arm: '))
+c = float(input('Enter the third arm: '))
 
-q1 = QuadraticEquation(a, b, c)
+t1 = Triangle(a, b, c)
