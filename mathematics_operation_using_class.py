@@ -82,17 +82,34 @@
 """
 4. Finding the largest of three numbers using a class 
 """
-class FindMaxNum:
-    def __init__(self, num1, num2, num3):
-        if num1 > num2 and num1 > num3:
-            print(f'The largest number is {num1}')
-        elif num2 > num3 and num2 > num1:
-            print(f'The largest number is {num2}')
-        else:
-            print(f'The largest number is {num3}')
+# class FindMaxNum:
+#     def __init__(self, num1, num2, num3):
+#         if num1 > num2 and num1 > num3:
+#             print(f'The largest number is {num1}')
+#         elif num2 > num3 and num2 > num1:
+#             print(f'The largest number is {num2}')
+#         else:
+#             print(f'The largest number is {num3}')
+#
+# a = float(input('Enter the first number: '))
+# b = float(input('Enter the second number: '))
+# c = float(input('Enter the third number: '))
+#
+# fmn = FindMaxNum(a, b, c)
 
-a = float(input('Enter the first number: '))
-b = float(input('Enter the second number: '))
-c = float(input('Enter the third number: '))
 
-fmn = FindMaxNum(a, b, c)
+
+
+
+"""
+5. Calculating the area of a circle using classes
+"""
+import math
+
+class Circle:
+    def __init__(self, radius):
+        area = math.pi * (radius ** 2)
+        print(f'The area of the circle is: {area:.2f}')
+
+radius = float(input('Enter the radius of the circle: '))
+c1 = Circle(radius)
