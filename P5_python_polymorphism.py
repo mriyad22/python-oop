@@ -69,36 +69,36 @@
     the child classes inherits the Vehicle methods, but can override them.
 """
 
-class Vehicle:
-    def __init__(self, brand, model):
-        self.brand = brand
-        self.model = model
-
-    def move(self):
-        print("Move!")
-
-
-class Car(Vehicle):
-    pass
-
-
-class Boat(Vehicle):
-    def move(self):
-        print('sail!')
-
-
-class Plane(Vehicle):
-    def move(self):
-        print('Fly!')
-
-
-car1 = Car('Ford', 'Mustang')
-boat1 = Boat('Ibiza', 'Touting 20')
-plane1 = Plane('Boeing', '747')
-
-for a in (car1, boat1, plane1):
-    print(a.brand, a.model)
-    a.move()
+# class Vehicle:
+#     def __init__(self, brand, model):
+#         self.brand = brand
+#         self.model = model
+#
+#     def move(self):
+#         print("Move!")
+#
+#
+# class Car(Vehicle):
+#     pass
+#
+#
+# class Boat(Vehicle):
+#     def move(self):
+#         print('sail!')
+#
+#
+# class Plane(Vehicle):
+#     def move(self):
+#         print('Fly!')
+#
+#
+# car1 = Car('Ford', 'Mustang')
+# boat1 = Boat('Ibiza', 'Touting 20')
+# plane1 = Plane('Boeing', '747')
+#
+# for a in (car1, boat1, plane1):
+#     print(a.brand, a.model)
+#     a.move()
 
 """
 Child classes inherits the properties and methods from the parent class.
@@ -109,3 +109,27 @@ The Boat and Plane classes also inherit brand, model, and move() from Vehicle, b
 
 Because of polymorphism we can execute the same method for all classes.
 """
+
+
+#-----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+"""
+4. Method Overriding (Polymorphism through classes)
+    Suppose you have two classes, Dog and Cat, both of which have a speak() method, but they produce different sounds.
+"""
+
+class Dog:
+    def speak(self):
+        return "Dog says ঘেউ ঘেউ!"
+
+class Cat:
+    def speak(self):
+        return "Cat says মিউ মিউ!"
+
+annimals = [Dog(), Cat()]
+
+for annimal in annimals:
+    print(annimal.speak())
