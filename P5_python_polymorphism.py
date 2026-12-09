@@ -141,25 +141,72 @@ Because of polymorphism we can execute the same method for all classes.
 
 
 """
-2. Duck Typing (The most common form in Python)
+5. Duck Typing (The most common form in Python)
     There is a famous saying in Python: "If it walks like a duck and quacks like a duck, then it must be a duck."
     
     In other words, rather than looking at an object's actual class or inheritance, Python simply checks 
     if it possesses the required methods or attributes; if it does, Python can use it.
 """
 
-class Bird:
-    def move(self):
-        return "Flying with wings spread"
+# class Bird:
+#     def move(self):
+#         return "Flying with wings spread"
+#
+#
+# class Fish:
+#     def move(self):
+#         return "It is swimming by moving its fins."
+#
+#
+# def start_moving(creature):
+#     print(creature.move())
+#
+# start_moving(Bird())
+# start_moving(Fish())
 
 
-class Fish:
-    def move(self):
-        return "It is swimming by moving its fins."
 
 
-def start_moving(creature):
-    print(creature.move())
 
-start_moving(Bird())
-start_moving(Fish())
+
+
+"""
+PROJECT***
+6. Python polymorphism with payment gateway (Bkash, Nagad, Card).
+    Suppose you have an e-commerce or food delivery app. Users can make payments using bKash, Nagad, or a card. 
+    By using polymorphism, your checkout logic doesn't need to know which specific gateway is being used; 
+    you can simply call the 'pay(amount)' method for any gateway, and it will work.
+"""
+
+class BkashPayment:
+    def __init__(self, phone_number):
+        self.phone_number = phone_number
+
+    def pay(self, amount):
+        return f"Successful payment of {amount} from bKash: ({self.phone_number})."
+
+class NagadPayment:
+    def __init__(self, pnone_number):
+        self.pnone_number = pnone_number
+
+    def pay(self, amount):
+        return f"Successful payment of {amount} Nagad: ({self.pnone_number})."
+
+class CardPayment:
+    def __init__(self, card_last4, bank_name):
+        self.card_last4 = card_last4
+        self.bank_name = bank_name
+
+    def pay(self, amount):
+        return f'{amount} paid with {self.bank_name} Card: (**** {self.card_last4}).'
+
+
+
+def process_checkout(payment_method, total_amount):
+    print("Payment is processing.....")
+    receipt = payment_method.pay(total_amount)
+    print(receipt)
+
+process_checkout(BkashPayment('01234-567890'), 1200 )
+process_checkout(NagadPayment('01234-567891'), 1800 )
+process_checkout(CardPayment(2314, 'islami_bank'), 3000)
