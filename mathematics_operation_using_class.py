@@ -102,14 +102,18 @@
 
 
 """
-5. Calculating the area of a circle using classes
+5. Calculating the area of a circle using class
 """
 import math
 
 class Circle:
     def __init__(self, radius):
-        area = math.pi * (radius ** 2)
-        print(f'The area of the circle is: {area:.2f}')
+        self.radius = radius
 
-radius = float(input('Enter the radius of the circle: '))
-c1 = Circle(radius)
+    def area(self):
+        return math.pi * (self.radius ** 2)
+
+radius = float(input("Enter radius: "))
+
+circle = Circle(radius)
+print(circle.area())
