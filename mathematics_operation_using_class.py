@@ -58,19 +58,41 @@
 """
 3. Calculating the area of a triangle using classes
 """
-import math
+# import math
+#
+# class Triangle:
+#     def __init__(self, a, b, c):
+#         if (a + b) > c and (b + c) > a and (c + a) > b:
+#             s = (a + b + c) / 2
+#             area = math.sqrt(s * (s-a) * (s-b) * (s-c))
+#             print(f'The area of the triangle is: {area:.2f}')
+#         else:
+#             print('Triangle cannot be made')
+#
+# a = float(input('Enter the first arm: '))
+# b = float(input('Enter the second arm: '))
+# c = float(input('Enter the third arm: '))
+#
+# t1 = Triangle(a, b, c)
 
-class Triangle:
-    def __init__(self, a, b, c):
-        if (a + b) > c and (b + c) > a and (c + a) > b:
-            s = (a + b + c) / 2
-            area = math.sqrt(s * (s-a) * (s-b) * (s-c))
-            print(f'The area of the triangle is: {area:.2f}')
+
+
+
+
+"""
+4. Finding the largest of three numbers using a class 
+"""
+class FindMaxNum:
+    def __init__(self, num1, num2, num3):
+        if num1 > num2 and num1 > num3:
+            print(f'The largest number is {num1}')
+        elif num2 > num3 and num2 > num1:
+            print(f'The largest number is {num2}')
         else:
-            print('Triangle cannot be made')
+            print(f'The largest number is {num3}')
 
-a = float(input('Enter the first arm: '))
-b = float(input('Enter the second arm: '))
-c = float(input('Enter the third arm: '))
+a = float(input('Enter the first number: '))
+b = float(input('Enter the second number: '))
+c = float(input('Enter the third number: '))
 
-t1 = Triangle(a, b, c)
+fmn = FindMaxNum(a, b, c)
