@@ -62,6 +62,44 @@
     Add a property called graduationyear to the Student (child class)
 """
 #--> parent class
+# class Person:
+#     def __init__(self, fname, lname):
+#         self.firstname = fname
+#         self.lastname = lname
+#
+#     def print_firstname(self):
+#         print(f'name: {self.firstname} {self.lastname}')
+#
+#
+#
+# #--> child class
+# class Student(Person):
+#     def __init__(self, fname, lname, year):
+#         super().__init__(fname, lname)
+#         self.graduationyear = year
+#
+# s1 = Student('shadow', 'show', 2027)
+# s1.print_firstname()
+# print(f'Graduation Year: {s1.graduationyear}')
+
+
+
+
+
+
+
+
+
+
+"""
+5. Add Methods
+    Add a method called welcome to the Student class.
+    
+    
+NOTE: If you add a method in the child class with the same name as a function in the parent class, 
+      the inheritance of the parent method will be overridden.
+"""
+
 class Person:
     def __init__(self, fname, lname):
         self.firstname = fname
@@ -78,6 +116,8 @@ class Student(Person):
         super().__init__(fname, lname)
         self.graduationyear = year
 
+    def welcome(self):
+        print(f"Welcome {self.firstname} {self.lastname} to the class of {self.graduationyear}")
+
 s1 = Student('shadow', 'show', 2027)
-s1.print_firstname()
-print(f'Graduation Year: {s1.graduationyear}')
+s1.welcome()
