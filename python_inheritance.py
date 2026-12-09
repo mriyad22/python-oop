@@ -6,18 +6,48 @@
     - The class from which the child class inherits is called the parent class or base class
 """
 
+# class Person:
+#     def __init__(self, fname, lname):
+#         self.firstname = fname
+#         self.lastname = lname
+#
+#     def print_name(self):
+#         print(f"{self.firstname} {self.lastname}")
+#
+#
+# class Student(Person):
+#     def __init__(self, fname, lname):
+#         Person.__init__(self, fname, lname)
+#
+# s = Student('Shadow', 'show')
+# s.print_name()
+
+
+
+
+
+"""
+3. super() Function
+     super() function will make the child class inherit all the methods and properties from its parent.
+     
+     By using the super() function, you do not have to use the name of the parent element, 
+     it will automatically inherit the methods and properties from its parent.
+"""
+#--> parent class
 class Person:
     def __init__(self, fname, lname):
         self.firstname = fname
         self.lastname = lname
 
-    def print_name(self):
-        print(f"{self.firstname} {self.lastname}")
+    def print_firstname(self):
+        print(f'name: {self.firstname} {self.lastname}')
 
 
+
+#--> child class
 class Student(Person):
     def __init__(self, fname, lname):
-        Person.__init__(self, fname, lname)
+        super().__init__(fname, lname)
 
-s = Student('Shadow', 'show')
-s.print_name()
+s1 = Student('shadow', 'show')
+s1.print_firstname()
