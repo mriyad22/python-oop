@@ -34,6 +34,34 @@
      it will automatically inherit the methods and properties from its parent.
 """
 #--> parent class
+# class Person:
+#     def __init__(self, fname, lname):
+#         self.firstname = fname
+#         self.lastname = lname
+#
+#     def print_firstname(self):
+#         print(f'name: {self.firstname} {self.lastname}')
+#
+#
+#
+# #--> child class
+# class Student(Person):
+#     def __init__(self, fname, lname):
+#         super().__init__(fname, lname)
+#
+# s1 = Student('shadow', 'show')
+# s1.print_firstname()
+
+
+
+
+
+
+"""
+4. Add Properties
+    Add a property called graduationyear to the Student (child class)
+"""
+#--> parent class
 class Person:
     def __init__(self, fname, lname):
         self.firstname = fname
@@ -46,8 +74,10 @@ class Person:
 
 #--> child class
 class Student(Person):
-    def __init__(self, fname, lname):
+    def __init__(self, fname, lname, year):
         super().__init__(fname, lname)
+        self.graduationyear = year
 
-s1 = Student('shadow', 'show')
+s1 = Student('shadow', 'show', 2027)
 s1.print_firstname()
+print(f'Graduation Year: {s1.graduationyear}')
