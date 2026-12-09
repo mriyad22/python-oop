@@ -28,6 +28,32 @@
     - Encapsulation: The practice of keeping an object's state private and providing public methods to access and modify that state.
 """
 
+
+"""
+--------------------CONTEXT-----------------------
+5. What is the __init__() Method?
+6. Why Use __init__() method?
+7. With __init__(), you can set initial values when creating the object
+8. Default Values in __init__()
+9. Multiple Parameters
+10. The self Parameter
+11. Why Use self?
+12. Calling Methods with self-
+13. Class Properties
+14. Modifying Object Properties
+15. Deleting Object Properties
+16. Class Properties vs Object Properties
+17. Modifying Class Properties
+18. Add New Properties
+19. Methods with Parameters
+20. Class Methods
+21. Methods Accessing Properties
+22. Methods Modifying Properties
+23. The __str__() Method
+24. Multiple Methods
+25. Delete Methods
+"""
+
 class MyClass:
     x = 5
 
@@ -125,7 +151,7 @@ print(p2.name, p2.age)
 
 
 """
-10. Multiple Parameters
+9. Multiple Parameters
     The __init__() method can have as many parameters as you need:
 """
 
@@ -148,12 +174,12 @@ print(p1.address)
 
 
 """
-11. The self Parameter
+10. The self Parameter
     The self parameter is a reference to the current instance of the class. It is used to access properties and methods that belong to the class.
     
     NOTE: The self parameter must be the first parameter of any method in the class.
     
-12. Why Use self?
+11. Why Use self?
     Without self, Python would not know which object's properties you want to access:
     
     The self parameter links the method to the specific object:
@@ -197,7 +223,7 @@ p1.greet()
 
 
 """
-13. Calling Methods with self-
+12. Calling Methods with self-
     You can also call other methods within the class using self:  Call one method from another method using self.
 """
 
@@ -222,7 +248,7 @@ p1.welcome()
 
 
 """
-14. Class Properties
+13. Class Properties
     Properties are variables that belong to a class. They store data for each object created from the class.
     
     You can access object properties using dot notation:-
@@ -244,7 +270,7 @@ print(p1.year)
 
 
 """
-15. Modifying Object Properties
+14. Modifying Object Properties
     You can modify properties on objects like this:
 """
 
@@ -263,7 +289,7 @@ print(p1.make)
 
 
 """
-16. Deleting Object Properties
+15. Deleting Object Properties
     You can delete properties on objects by using the del keyword:
     del object_name.property_name
 """
@@ -286,7 +312,7 @@ print(p1.make)  # This will raise an AttributeError
 
 
 """
-17. Class Properties vs Object Properties
+16. Class Properties vs Object Properties
     Properties defined inside __init__() belong to each object (instance properties).
     Properties defined outside methods belong to the class itself (class properties) and are shared by all objects.
 """
@@ -308,7 +334,7 @@ print(f'name: {p2.name}, species: {p2.species}')
 
 
 """
-18. Modifying Class Properties
+17. Modifying Class Properties
     When you modify a class property, it affects all objects.
 """
 
@@ -331,7 +357,7 @@ print(f'Name: {p2.name}, species: {p2.species}')
 
 
 """
-19. Add New Properties
+18. Add New Properties
     can be added new properties to existing objects.
 """
 
@@ -352,7 +378,7 @@ print(f"Name: {p1.name}, Age: {p1.age}, Address: {p1.address}")
 
 
 """
-20. Class Methods
+19. Class Methods
     Methods are functions that belong to a class. They define the behavior of objects created from the class.
 """
 
