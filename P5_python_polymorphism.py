@@ -121,15 +121,45 @@ Because of polymorphism we can execute the same method for all classes.
     Suppose you have two classes, Dog and Cat, both of which have a speak() method, but they produce different sounds.
 """
 
-class Dog:
-    def speak(self):
-        return "Dog says ঘেউ ঘেউ!"
+# class Dog:
+#     def speak(self):
+#         return "Dog says ঘেউ ঘেউ!"
+#
+# class Cat:
+#     def speak(self):
+#         return "Cat says মিউ মিউ!"
+#
+# annimals = [Dog(), Cat()]
+#
+# for annimal in annimals:
+#     print(annimal.speak())
 
-class Cat:
-    def speak(self):
-        return "Cat says মিউ মিউ!"
 
-annimals = [Dog(), Cat()]
 
-for annimal in annimals:
-    print(annimal.speak())
+
+
+
+
+"""
+2. Duck Typing (The most common form in Python)
+    There is a famous saying in Python: "If it walks like a duck and quacks like a duck, then it must be a duck."
+    
+    In other words, rather than looking at an object's actual class or inheritance, Python simply checks 
+    if it possesses the required methods or attributes; if it does, Python can use it.
+"""
+
+class Bird:
+    def move(self):
+        return "Flying with wings spread"
+
+
+class Fish:
+    def move(self):
+        return "It is swimming by moving its fins."
+
+
+def start_moving(creature):
+    print(creature.move())
+
+start_moving(Bird())
+start_moving(Fish())
