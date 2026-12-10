@@ -25,6 +25,7 @@
 
     - For example, say we have three classes: Car, Boat, and Plane, and they all have a method called move():
 """
+from turtledemo import chaos
 
 # class Car:
 #     def __init__(self, brand, model):
@@ -178,35 +179,82 @@ PROJECT***
     you can simply call the 'pay(amount)' method for any gateway, and it will work.
 """
 
-class BkashPayment:
+# class BkashPayment:
+#     def __init__(self, phone_number):
+#         self.phone_number = phone_number
+#
+#     def pay(self, amount):
+#         return f"Successful payment of {amount} from bKash: ({self.phone_number})."
+#
+# class NagadPayment:
+#     def __init__(self, pnone_number):
+#         self.pnone_number = pnone_number
+#
+#     def pay(self, amount):
+#         return f"Successful payment of {amount} Nagad: ({self.pnone_number})."
+#
+# class CardPayment:
+#     def __init__(self, card_last4, bank_name):
+#         self.card_last4 = card_last4
+#         self.bank_name = bank_name
+#
+#     def pay(self, amount):
+#         return f'{amount} paid with {self.bank_name} Card: (**** {self.card_last4}).'
+#
+#
+#
+# def process_checkout(payment_method, total_amount):
+#     print("Payment is processing.....")
+#     receipt = payment_method.pay(total_amount)
+#     print(receipt)
+#
+# process_checkout(BkashPayment('01234-567890'), 1200 )
+# process_checkout(NagadPayment('01234-567891'), 1800 )
+# process_checkout(CardPayment(2314, 'islami_bank'), 3000)
+
+
+
+
+
+
+
+
+"""
+PROJECT***
+7. Notification Sender System (Email, SMS, Push Notifications)
+"""
+class EmailNotification:
+    def __init__(self, recipient_email, subject):
+        self.recipient_email = recipient_email
+        self.subject = subject
+
+    def send(self, message):
+        return f"Sender: {self.recipient_email} | Subject: {self.subject} | message: {message}"
+
+class SmsNotification:
     def __init__(self, phone_number):
         self.phone_number = phone_number
 
-    def pay(self, amount):
-        return f"Successful payment of {amount} from bKash: ({self.phone_number})."
+    def send(self, message):
+        return f"Sms number: {self.phone_number} | Message: {message}"
 
-class NagadPayment:
-    def __init__(self, pnone_number):
-        self.pnone_number = pnone_number
+class PushNotification:
+    def __init__(self, device_token):
+        self.device_token = device_token
 
-    def pay(self, amount):
-        return f"Successful payment of {amount} Nagad: ({self.pnone_number})."
-
-class CardPayment:
-    def __init__(self, card_last4, bank_name):
-        self.card_last4 = card_last4
-        self.bank_name = bank_name
-
-    def pay(self, amount):
-        return f'{amount} paid with {self.bank_name} Card: (**** {self.card_last4}).'
+    def send(self, message):
+        return f"Push device: {self.device_token} | Message: {message}"
 
 
+def notify_users(notifiers, message):
+    for notifier in notifiers:
+        result = notifier.send(message)
+        print(result)
 
-def process_checkout(payment_method, total_amount):
-    print("Payment is processing.....")
-    receipt = payment_method.pay(total_amount)
-    print(receipt)
+channels = [
+    EmailNotification('shadwo@gmail.com', 'order confirmation'),
+    SmsNotification('011999999995'),
+    PushNotification('fcm_device_token_89832')
+]
 
-process_checkout(BkashPayment('01234-567890'), 1200 )
-process_checkout(NagadPayment('01234-567891'), 1800 )
-process_checkout(CardPayment(2314, 'islami_bank'), 3000)
+notify_users(channels, 'Your order has been successfully packed.')
