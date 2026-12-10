@@ -222,39 +222,132 @@ PROJECT***
 """
 PROJECT***
 7. Notification Sender System (Email, SMS, Push Notifications)
+
+    Create a system to send notifications to users in an app.
+    
+        Classes: EmailNotification, SmsNotification, PushNotification
+        Common method: send(message)
+        Challenge:
+            1. EmailNotification will contain recipient_email and subject.
+            2. SmsNotification will contain phone_number.
+            3. PushNotification will contain device_token.
+            4. Write a notify_users(notifiers, message) function, which will send messages to all the mediums in the list.
 """
-class EmailNotification:
-    def __init__(self, recipient_email, subject):
-        self.recipient_email = recipient_email
-        self.subject = subject
+# class EmailNotification:
+#     def __init__(self, recipient_email, subject):
+#         self.recipient_email = recipient_email
+#         self.subject = subject
+#
+#     def send(self, message):
+#         return f"Sender: {self.recipient_email} | Subject: {self.subject} | message: {message}"
+#
+# class SmsNotification:
+#     def __init__(self, phone_number):
+#         self.phone_number = phone_number
+#
+#     def send(self, message):
+#         return f"Sms number: {self.phone_number} | Message: {message}"
+#
+# class PushNotification:
+#     def __init__(self, device_token):
+#         self.device_token = device_token
+#
+#     def send(self, message):
+#         return f"Push device: {self.device_token} | Message: {message}"
+#
+#
+# def notify_users(notifiers, message):
+#     for notifier in notifiers:
+#         result = notifier.send(message)
+#         print(result)
+#
+# channels = [
+#     EmailNotification('shadwo@gmail.com', 'order confirmation'),
+#     SmsNotification('011999999995'),
+#     PushNotification('fcm_device_token_89832')
+# ]
+#
+# notify_users(channels, 'Your order has been successfully packed.')
 
-    def send(self, message):
-        return f"Sender: {self.recipient_email} | Subject: {self.subject} | message: {message}"
-
-class SmsNotification:
-    def __init__(self, phone_number):
-        self.phone_number = phone_number
-
-    def send(self, message):
-        return f"Sms number: {self.phone_number} | Message: {message}"
-
-class PushNotification:
-    def __init__(self, device_token):
-        self.device_token = device_token
-
-    def send(self, message):
-        return f"Push device: {self.device_token} | Message: {message}"
 
 
-def notify_users(notifiers, message):
-    for notifier in notifiers:
-        result = notifier.send(message)
-        print(result)
 
-channels = [
-    EmailNotification('shadwo@gmail.com', 'order confirmation'),
-    SmsNotification('011999999995'),
-    PushNotification('fcm_device_token_89832')
-]
 
-notify_users(channels, 'Your order has been successfully packed.')
+
+"""
+PROJECT***
+8. Media Player Controller (Audio, Video, Podcast)
+
+    Implement the logic for playing different types of files in a media player.
+        Classes: AudioTrack, VideoClip, PodcastEpisode
+        Common methods: play() and get_duration()
+        Challenge:
+            1. Each class should have its own specific attributes (e.g., bitrate, resolution, episode_number).
+            2. Create a Playlist class with a play_all() method that calls the play() method for each item and calculates the total duration.
+"""
+
+class AudioTrack:
+    def __init__(self, title, duration_seconds, bitrate):
+        self.title = title
+        self.duration_seconds = duration_seconds
+        self.bitrate = bitrate
+
+    def play(self):
+        return f'[Audio] {self.title} is playing {self.bitrate} kbps'
+
+    def get_duration(self):
+        return self.duration_seconds
+
+class VideoClip:
+    def __init__(self, title, duration_seconds, resolution):
+        self.title = title
+        self.duration_seconds = duration_seconds
+        self.resolution = resolution
+
+    def play(self):
+        return f'[Video] {self.title} is playing {self.resolution}'
+
+    def get_duration(self):
+        return self.duration_seconds
+
+
+class PodcastEpisode:
+    def __init__(self, title, duration_seconds, episode_number):
+        self.title = title
+        self.duration_seconds = duration_seconds
+        self.episode_number = episode_number
+
+    def play(self):
+        return f"[Podcast Ep #{self.episode_number}] '{self.title}' is playing"
+
+    def get_duration(self):
+        return self.duration_seconds
+
+
+
+class Playlist:
+    def __init__(self, name):
+        self.name = name
+        self.items = []
+
+    def add_item(self, media_item):
+        self.items.append(media_item)
+
+    def play_all(self):
+        print(f"====== Playlist: {self.name} ======")
+        total_seconds = 0
+
+        for item in self.items:
+            print(item.play())
+            total_seconds += item.get_duration()
+
+        minutes = total_seconds // 60
+        seconds = total_seconds % 60
+        print(f"Total time: {minutes} minutes {seconds} seconds ({total_seconds} seconds)")
+
+my_playlist = Playlist("Morning Focus List")
+my_playlist.add_item(AudioTrack('Lo-Fi Chill Beat', 215, 320))
+my_playlist.add_item(VideoClip('Python OOP Tutorial', 640, '1080p'))
+my_playlist.add_item(PodcastEpisode('Learn python', 1290, 10))
+
+my_playlist.play_all()
