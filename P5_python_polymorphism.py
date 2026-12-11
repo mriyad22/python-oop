@@ -25,6 +25,8 @@
 
     - For example, say we have three classes: Car, Boat, and Plane, and they all have a method called move():
 """
+from fileinput import filename
+from sys import dont_write_bytecode
 from turtledemo import chaos
 
 # class Car:
@@ -286,68 +288,145 @@ PROJECT***
             2. Create a Playlist class with a play_all() method that calls the play() method for each item and calculates the total duration.
 """
 
-class AudioTrack:
-    def __init__(self, title, duration_seconds, bitrate):
-        self.title = title
-        self.duration_seconds = duration_seconds
-        self.bitrate = bitrate
+# class AudioTrack:
+#     def __init__(self, title, duration_seconds, bitrate):
+#         self.title = title
+#         self.duration_seconds = duration_seconds
+#         self.bitrate = bitrate
+#
+#     def play(self):
+#         return f'[Audio] {self.title} is playing {self.bitrate} kbps'
+#
+#     def get_duration(self):
+#         return self.duration_seconds
+#
+# class VideoClip:
+#     def __init__(self, title, duration_seconds, resolution):
+#         self.title = title
+#         self.duration_seconds = duration_seconds
+#         self.resolution = resolution
+#
+#     def play(self):
+#         return f'[Video] {self.title} is playing {self.resolution}'
+#
+#     def get_duration(self):
+#         return self.duration_seconds
+#
+#
+# class PodcastEpisode:
+#     def __init__(self, title, duration_seconds, episode_number):
+#         self.title = title
+#         self.duration_seconds = duration_seconds
+#         self.episode_number = episode_number
+#
+#     def play(self):
+#         return f"[Podcast Ep #{self.episode_number}] '{self.title}' is playing"
+#
+#     def get_duration(self):
+#         return self.duration_seconds
+#
+#
+#
+# class Playlist:
+#     def __init__(self, name):
+#         self.name = name
+#         self.items = []
+#
+#     def add_item(self, media_item):
+#         self.items.append(media_item)
+#
+#     def play_all(self):
+#         print(f"====== Playlist: {self.name} ======")
+#         total_seconds = 0
+#
+#         for item in self.items:
+#             print(item.play())
+#             total_seconds += item.get_duration()
+#
+#         minutes = total_seconds // 60
+#         seconds = total_seconds % 60
+#         print(f"Total time: {minutes} minutes {seconds} seconds | total seconds: ({total_seconds} seconds)")
+#
+# my_playlist = Playlist("Morning Focus List")
+# my_playlist.add_item(AudioTrack('Lo-Fi Chill Beat', 215, 320))
+# my_playlist.add_item(VideoClip('Python OOP Tutorial', 640, '1080p'))
+# my_playlist.add_item(PodcastEpisode('Learn python', 1290, 10))
+#
+# my_playlist.play_all()
 
-    def play(self):
-        return f'[Audio] {self.title} is playing {self.bitrate} kbps'
-
-    def get_duration(self):
-        return self.duration_seconds
-
-class VideoClip:
-    def __init__(self, title, duration_seconds, resolution):
-        self.title = title
-        self.duration_seconds = duration_seconds
-        self.resolution = resolution
-
-    def play(self):
-        return f'[Video] {self.title} is playing {self.resolution}'
-
-    def get_duration(self):
-        return self.duration_seconds
-
-
-class PodcastEpisode:
-    def __init__(self, title, duration_seconds, episode_number):
-        self.title = title
-        self.duration_seconds = duration_seconds
-        self.episode_number = episode_number
-
-    def play(self):
-        return f"[Podcast Ep #{self.episode_number}] '{self.title}' is playing"
-
-    def get_duration(self):
-        return self.duration_seconds
 
 
 
-class Playlist:
-    def __init__(self, name):
-        self.name = name
-        self.items = []
 
-    def add_item(self, media_item):
-        self.items.append(media_item)
 
-    def play_all(self):
-        print(f"====== Playlist: {self.name} ======")
-        total_seconds = 0
 
-        for item in self.items:
-            print(item.play())
-            total_seconds += item.get_duration()
+"""
+PROJECT***
+9. Document Exporter (PDF, CSV, JSON)
+    Create a tool to export the same data into different formats.
 
-        minutes = total_seconds // 60
-        seconds = total_seconds % 60
-        print(f"Total time: {minutes} minutes {seconds} seconds ({total_seconds} seconds)")
+        Classes: PdfExporter, CsvExporter, JsonExporter
+        Common Method: export(data, filename)
+        Challenge:
+            1. Each class should take data (in the form of a dictionary or list) and generate an output format (or string) specific to its own style.
+            2. Create a function named 'download_report(exporter, data, filename)' that can accept any exporter object.
 
-my_playlist = Playlist("Morning Focus List")
-my_playlist.add_item(AudioTrack('Lo-Fi Chill Beat', 215, 320))
-my_playlist.add_item(VideoClip('Python OOP Tutorial', 640, '1080p'))
-my_playlist.add_item(PodcastEpisode('Learn python', 1290, 10))
+        Practice Tip:
+            Focus on calling the common method directly, rather than checking the object type (e.g., using 'isinstance').
+            Try adding at least one new class to each project later on, and verify that it works without requiring any changes to the core functions or loops.
+"""
 
-my_playlist.play_all()
+import csv
+import io
+import json
+
+class PdfExporter:
+    def export(self, data, filename):
+        lines = [f"=== PDF REPORT: {filename} ==="]
+        for row in data:
+            formatted_row = " | ".join(f"{k}: {v}" for k, v in row.items())
+            lines.append(formatted_row)
+        lines.append("=== END OF PDF REPORT ===")
+        return '\n'.join(lines)
+
+
+class CsvExporter:
+    def export(self, data, filename):
+        if not data:
+            return f"File: {filename} (Empty CSV)"
+
+        output = io.StringIO()  #--> io.StringIO() creates a virtual text file in the computer's memory (RAM).
+
+        """
+        csv.DictWriter can convert dictionary data into CSV rows.
+        output: where the data will be written (to that virtual file of ours)
+        fieldnames=data[0].keys(): All keys are extracted from the first dictionary in the 'data' list ('data[0]') and set as the column headers for the CSV.
+        """
+        writer = csv.DictWriter(output, fieldnames=data[0].keys())
+        writer.writeheader()    #--> writer.writeheader(): Writes the column names (eg: Name,Role) in the first line of the CSV according to the set fieldnames.
+        writer.writerows(data)   #--> writer.writerows(data): It takes the values from each dictionary in the list, separates them with commas (,), and writes them onto successive lines.
+        return f"--- CSV File: {filename} ---\n{output.getvalue().strip()}"     #--> output.getvalue(): Retrieves everything that has been written into the virtual file as a single string.
+
+
+class JsonExporter:
+    def export(self, data, filename):
+        json_content = json.dumps(data, ensure_ascii=False, indent=4)
+        return f"--- JSON File: {filename} ---\n{json_content}"
+
+
+def download_report(exporter, data, filename):
+    print(f"Report is being created ({filename})")
+    exported_output = exporter.export(data, filename)
+    print(exported_output)
+    print('-' * 40)
+
+
+#demo data
+sales_data = [
+    {"item": "keyboard", "qty":2, "price":1800},
+    {"item": "Mouse", "qty": 3, "price": 750}
+]
+
+download_report(PdfExporter(), sales_data, "sales_report.pdf")
+download_report(CsvExporter(), sales_data, "sales_report.csv")
+download_report(JsonExporter(), sales_data, "sales_report.json")
